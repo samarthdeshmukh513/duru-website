@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Duru ❤️</title>
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial;
+}
+
+body{
+overflow:hidden;
+background:linear-gradient(135deg,#ff9ecf,#ffd6ea);
+height:100vh;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+.container{
+text-align:center;
+z-index:5;
+}
+
+h1{
+font-size:45px;
+color:white;
+text-shadow:2px 2px 10px hotpink;
+margin-bottom:30px;
+}
+
+button{
+padding:15px 35px;
+font-size:22px;
+border:none;
+border-radius:40px;
+cursor:pointer;
+margin:10px;
+transition:.2s;
+}
+
+#yes{
+background:#ff3f7f;
+color:white;
+}
+
+#no{
+background:white;
+color:#ff3f7f;
+position:absolute;
+}
+
+.result{
+display:none;
+animation:fade 1s;
+}
+
+.result img{
+width:250px;
+border-radius:25px;
+margin-top:20px;
+box-shadow:0 0 30px white;
+}
+
+.result p{
+font-size:22px;
+color:white;
+margin-top:20px;
+max-width:700px;
+}
+
+@keyframes fade{
+from{opacity:0;transform:scale(.8);}
+to{opacity:1;transform:scale(1);}
+}
+
+.heart{
+position:absolute;
+font-size:20px;
+animation:float 8s linear infinite;
+opacity:.7;
+}
+
+@keyframes float{
+0%{
+transform:translateY(100vh);
+}
+100%{
+transform:translateY(-120vh);
+}
+}
+</style>
+</head>
+
+<body>
+
+<div class="container" id="main">
+
+<h1>💖 Will You Be My Best Friend? 💖</h1>
+
+<button id="yes">YES ❤️</button>
+
+<button id="no">NO 😤</button>
+
+</div>
+
+<div class="result" id="result">
+
+<h1>YAYYYY!! ❤️🥹</h1>
+
+<img src="duru.jpg">
+
+<p>
+
+From the day we became friends, you've made life brighter.
+Thank you for trusting me, laughing with me,
+and always being there.
+
+You'll always be one of the most precious people in my life.
+
+Stay happy, keep smiling, and thank you for saying YES.
+
+🌸❤️ Best Friends Forever ❤️🌸
+
+</p>
+
+</div>
+
+<script>
+
+let no=document.getElementById("no");
+
+no.addEventListener("mouseover",move);
+
+no.addEventListener("click",move);
+
+function move(){
+
+let x=Math.random()*(window.innerWidth-120);
+
+let y=Math.random()*(window.innerHeight-60);
+
+no.style.left=x+"px";
+
+no.style.top=y+"px";
+
+}
+
+document.getElementById("yes").onclick=function(){
+
+document.getElementById("main").style.display="none";
+
+document.getElementById("result").style.display="block";
+
+}
+
+for(let i=0;i<70;i++){
+
+let heart=document.createElement("div");
+
+heart.className="heart";
+
+heart.innerHTML="❤️";
+
+heart.style.left=Math.random()*100+"vw";
+
+heart.style.animationDuration=(5+Math.random()*5)+"s";
+
+heart.style.fontSize=(15+Math.random()*25)+"px";
+
+document.body.appendChild(heart);
+
+}
+
+</script>
+
+</body>
+</html>
